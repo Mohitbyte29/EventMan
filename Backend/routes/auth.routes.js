@@ -1,7 +1,7 @@
 import express from "express"
 import { Router } from "express"
 import { loginUser, registerUser, verifyOtp } from "../controllers/auth.controller.js";
-import { registerSchema } from "../middlewares/auth.validation.js";
+import { registerSchema } from "../validators/auth.validation.js";
 
 const router = Router()
 
