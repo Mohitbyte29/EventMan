@@ -21,7 +21,7 @@ const eventSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
-    totalSeaats: {
+    totalSeats: {
         type: Number,
         required: true,
     },

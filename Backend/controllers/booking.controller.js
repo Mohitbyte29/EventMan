@@ -1,8 +1,7 @@
-import sendOTPEmail from "../utils/sendOTPMail.js";
-import OTP from "../models/otp.model.js";
-import Event from "../models/event.model.js";
+import { OTP } from "../models/otp.model.js";
 import { Booking } from "../models/booking.model.js";
-import { sendBookingEmail } from "../utils/email.js";
+import { sendBookingEmail, sendOTPEmail } from "../utils/email.js";
+import { Event } from "../models/event.model.js";
 
 export const generateOTP = () => {
     return Math.floor(100000 + Math.random() * 900000).toString();

@@ -53,14 +53,14 @@ export const loginUser = async(req, res) => {
         if(!isPasswordValid){
             return res.status(401).json({success: false, message: "Invalid Credentials!"})
         }
-        if(!user.isVerified){
+        if(!user.isVerified && user.role !== 'admin'){
             const otp = Math.floor(100000 + Math.random() * 900000).toString();
             await OTP.deleteMany({email, action: 'email_verification'});
             await OTP.create({email, otp, action: 'email_verification'});
             await sendOTPEmail(email, otp, 'account_verification');
-            return res.status(403).json({success: false, message: "Please verify your email to activate your account."})
+            // return res.status(403).json({success: false, message: "Please verify your email to activate your account."})
+            return res.status(200).json({success: true, message: "Login Successful!", user: {id: user._id, name: user.name, email: user.email, role: user.role}})
         }
-        res.status(200).json({success: true, message: "Login Successful!", user: {id: user._id, name: user.name, email: user.email, role: user.role}})
 
         res.json({
             message: "Login Successful!",
